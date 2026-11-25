@@ -76,7 +76,7 @@ Returns the current [bit width](#bitwidth).
 
 Sets the [bit width](#bitwidth) the stream should use to `bitWidth`.
 
-## Data Serialization
+## Serialization
 
 ### `GameDataStream& operator>>(float& f)`
 
