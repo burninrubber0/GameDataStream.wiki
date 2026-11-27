@@ -2,7 +2,7 @@
 
 GameDataStream is a subclass of [QDataStream](https://doc.qt.io/qt-6/qdatastream.html), Qt's binary serialization class. It was created primarily to aid in editing video game assets across multiple platforms.
 
-In QDataStream, support for working with pointers and strings is limited. GameDataStream adds standard reading/writing of pointers using the same syntax as any other supported type. It also adds support for Latin-1/ASCII strings and pointers to them (C strings).
+In QDataStream, support for working with pointers and strings is limited. GameDataStream adds standard reading/writing of pointers using the same syntax as any other supported type. It also adds support for working with Latin-1 strings and pointers to them (C strings).
 
 # Basic usage
 
