@@ -226,6 +226,8 @@ Shortcut to [`QIODevice::pos()`](https://doc.qt.io/qt-6/qiodevice.html#pos).
 
 Shortcut to [`QIODevice::seek(qint64)`](https://doc.qt.io/qt-6/qiodevice.html#seek).
 
+Because it causes ambiguity with [`seek(const void*)`](#bool-seekconst-void-ptr), the integer literal `0` is not usable as an argument. Use `0ll` instead.
+
 ### `qint64 size() const`
 
 Shortcut to [`QIODevice::size()`](https://doc.qt.io/qt-6/qiodevice.html#size).
