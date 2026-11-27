@@ -60,4 +60,4 @@ There are various helper functions, some of which are used in the example above.
 
 * String handling will be expanded upon in future releases. Support for UTF-8, UTF-16, and UTF-32 is planned.
 * Further platforms can be added on request. Currently, only 32-bit and 64-bit platforms are supported, but supporting others is feasible.
-* QDataStream natively supports serializing "[more complex data](https://doc.qt.io/qt-6/qdatastream.html#details)". Combined with the changes made by GameDataStream, it may be possible to serialize structures solely using their definition, without boilerplate read/write functions. Alternatively, C++26 reflection may be able to accomplish the same. If this proves to be the case, it will likely be featured in a future release.
+* It may be possible to serialize POD structures solely using their definition, without boilerplate read/write functions, using C++26 reflection. If this proves to be the case, it will likely be featured in a future release or in a higher-level library.
