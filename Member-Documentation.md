@@ -72,6 +72,10 @@ Sets the [platform](#platform) the stream should use to `platform` and changes t
 
 Returns the current [bit width](#bitwidth).
 
+### `quint32 bitWidthInBytes() const`
+
+Returns the current [bit width](#bitwidth) divided by eight.
+
 ### `void setBitWidth(BitWidth bitWidth)`
 
 Sets the [bit width](#bitwidth) the stream should use to `bitWidth`.
