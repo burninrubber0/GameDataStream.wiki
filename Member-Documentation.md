@@ -176,7 +176,7 @@ If `nullTerminated` is `true`, a null terminator is written after the string has
 
 If `length` is `-1`, the entire string is written. Otherwise, the specified number of characters is written.
 
-### `GameDataStream& readCString(char* ptr, QString& str, bool readPtr = true, bool acceptNullptr = false)`
+### `GameDataStream& readCString(char*& ptr, QString& str, bool readPtr = true, bool acceptNullptr = false)`
 
 Reads a pointer from the stream into `ptr`, then seeks to the position specified by `ptr`, reads a null-terminated Latin-1 string from the stream into `string`, seeks back to the position the device was at prior to seeking to the position specified by `ptr`, and returns a reference to the stream.
 
@@ -186,7 +186,7 @@ If `readPtr` is `true`, the pointer is read from the stream into `ptr`. Otherwis
 
 If `acceptNullptr` is `true`, `0` becomes a valid position for a string to be read from. Otherwise, the position is assumed to be a placeholder and `ptr` is considered invalid.
 
-### `QString readCString(char* ptr, bool readPtr = true, bool acceptNullptr = false)`
+### `QString readCString(char*& ptr, bool readPtr = true, bool acceptNullptr = false)`
 
 Same as [`readCString(char*, QString&, bool, bool`)](#gamedatastream-readcstringchar-ptr-qstring-str-bool-readptr--true-bool-acceptnullptr--false) but returns the value instead of assigning it to an existing variable and returning a reference to the stream.
 
