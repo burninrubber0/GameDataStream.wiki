@@ -236,23 +236,27 @@ Because it causes ambiguity with [`seek(const void*)`](#bool-seekconst-void-ptr)
 
 Shortcut to [`QIODevice::size()`](https://doc.qt.io/qt-6/qiodevice.html#size).
 
-## Helper Functions
+## Convenience Functions
 
 ### `bool seek(const void* ptr)`
 
-Same as the [`seek(qint64)`](#bool-seekqint64-pos) shortcut but for pointers.
+Seeks to the address specified by `ptr`. Returns `true` on success or `false` if an error occurred.
 
 ### `bool seek(qint64 offset, SeekOrigin origin)`
 
-Seek to an offset relative to the specified [seek origin](#seekorigin).
+Seek to an offset relative to the specified [seek origin](#seekorigin). Returns `true` on success or `false` if an error occurred.
 
 This is based on .NET's [`Stream.Seek(Int64, SeekOrigin)`](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream.seek) method.
 
 ### `bool align(qint64 alignment)`
 
-Aligns the cursor to the next position on the specified alignment.
+Aligns the cursor to the next position on the specified alignment. Returns `true` on success or `false` if an error occurred.
 
 `alignment` is the number of bytes to align to. It must be a power of 2 and have a value of at least 1.
+
+### `bool alignToBitWidth()`
+
+Aligns the cursor to the next position on the stream's current bit width. Returns `true` on success or `false` if an error occurred.
 
 ## Static Public Functions
 
@@ -261,6 +265,10 @@ Aligns the cursor to the next position on the specified alignment.
 Aligns `value` to the next value on the specified `alignment` and returns the result. Both `value` and `alignment` must be [integral](https://en.cppreference.com/cpp/concepts/integral).
 
 `alignment` has the same requirements as in [`align(qint64)`](#bool-alignqint64-alignment).
+
+### `template <typename T> T alignedToBitWidth(T value)`
+
+Aligns `value` to the next value on the stream's current bit width and returns the result. `value` must be [integral](https://en.cppreference.com/cpp/concepts/integral).
 
 ### `template <typename T> T* addBasePtr(const T* ptr, const void* base)`
 
