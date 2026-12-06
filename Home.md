@@ -31,18 +31,12 @@ struct ExampleStruct {
     if (!stream.seek(mauIds))
       return;
     for (int i = 0; i < miNumIds; i++) {
-      // T read() provided by GameDataStream. Equivalent to doing:
-      // uint32_t tmp = 0;
-      // stream >> tmp;
-      // ids.append(tmp);
       ids.append(stream.read<uint32_t>());
     }
     stream.seek(pos);
   }
   void write(GameDataStream& stream) {
     stream << static_cast<int32_t>(ids.size());
-    // Assuming mauIds is the same or has been set by you.
-    // You could also use reinterpret_cast<uint32_t*>(stream.size()) to set it to the EOF.
     stream << mauIds;
     auto pos = stream.pos();
     if (!stream.seek(mauIds))
@@ -54,7 +48,7 @@ struct ExampleStruct {
 };
 ```
 
-There are various helper functions, some of which are used in the example above. See the [member documentation](https://github.com/burninrubber0/GameDataStream/wiki/Member-Documentation).
+There are various convenience functions, some of which are used in the example above. See the [member documentation](https://github.com/burninrubber0/GameDataStream/wiki/Member-Documentation) for further information.
 
 # Limitations and future updates
 
